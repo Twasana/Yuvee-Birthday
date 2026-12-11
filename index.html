@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuvee Eyana's 1st Birthday Celebration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #fff5f8;
+      --bg-mid: #fdf2fa;
+      --bg-bot: #f3f6ff;
+      --pink: #e87a9f;
+      --pink-dark: #c9587e;
+      --gold: #d4a359;
+      --text: #54434d;
+      --text-soft: #7d6974;
+      --card-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      min-height: 100dvh;
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .sky-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .butterfly {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 4px 8px rgba(232, 122, 159, 0.25));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) translateX(0) rotate(-8deg) scale(0.85);
+        opacity: 0;
+      }
+      15% { opacity: 0.8; }
+      50% { transform: translateY(50vh) translateX(22px) rotate(10deg) scale(1); }
+      85% { opacity: 0.75; }
+      100% {
+        transform: translateY(-12vh) translateX(-18px) rotate(-6deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      right: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(232, 122, 159, 0.35);
+      color: var(--pink-dark);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(201, 88, 126, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      background: #fff;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      padding: 64px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .screen {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: fadeInScale 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card {
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(232, 122, 159, 0.28);
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: 0 18px 45px rgba(186, 120, 152, 0.16);
+      position: relative;
+    }
+
+    .floral-crown {
+      font-size: 1.7rem;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      line-height: 1.12;
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+    }
+
+    .serif-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .body-copy {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+      margin-bottom: 20px;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #f08cae 0%, #d9648c 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(217, 100, 140, 0.34);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(217, 100, 140, 0.42);
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 14px 14px 20px;
+      border-radius: 18px;
+      box-shadow: 0 14px 32px rgba(84, 67, 77, 0.14);
+      border: 1px solid #f7e4ec;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 18px;
+      transform: rotate(-1deg);
+      transition: transform 0.4s ease;
+    }
+
+    .polaroid.tilt-right {
+      transform: rotate(1.2deg);
+    }
+
+    .photo-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe7f0, #efe7ff);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      padding: 20px;
+      color: var(--pink-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .polaroid-label {
+      margin-top: 12px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      color: var(--pink-dark);
+    }
+
+    .polaroid-caption {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      margin-top: 2px;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(232, 122, 159, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 20px;
+      border-radius: 99px;
+      background: var(--pink-dark);
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .details-box {
+      background: #fff8fb;
+      border: 1px dashed rgba(212, 163, 89, 0.6);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin: 16px 0 20px;
+      text-align: center;
+    }
+
+    .detail-item {
+      margin: 10px 0;
+    }
+
+    .detail-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .detail-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .secondary-btn {
+      background: #fff;
+      color: var(--pink-dark);
+      border: 1.5px solid var(--pink);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sky-layer" id="skyLayer"></div>
+
+  <div class="top-bar">
+    <button class="pill-btn" id="musicBtn" onclick="toggleMusic()">🎵 Music: Off</button>
+    <button class="pill-btn" id="skipBtn" onclick="goToFinal()">Skip Intro ➔</button>
+  </div>
+
+  <main class="app-shell">
+
+    <section class="screen active" id="screenCover">
+      <div class="card">
+        <div class="floral-crown">🌸🦋🌷</div>
+        <div class="subtitle-tag">You Are Cordially Invited</div>
+        <h1 class="script-title">Yuvee Eyana</h1>
+        <h2 class="serif-heading">Is Turning One!</h2>
+        <p class="body-copy">
+          Twelve months of tiny giggles, sweet milestones, and endless love. Tap below to walk through our little butterfly's first year.
+        </p>
+        <button class="primary-btn" onclick="startStory()">Open Invitation ✨</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenIntro">
+      <div class="card">
+        <div class="floral-crown">✨🦋✨</div>
+        <div class="subtitle-tag">Our Little Miracle</div>
+        <h2 class="serif-heading">365 Days of Magic</h2>
+        <p class="body-copy">
+          From the very first day we held you in our arms, you filled our home with sunshine and wonder. Watch how fast Yuvee Eyana grew month by month...
+        </p>
+        <button class="primary-btn" onclick="startTimeline()">See Month-by-Month 💕</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenTimeline">
+      <div class="progress-dots" id="progressDots"></div>
+
+      <div class="polaroid" id="polaroidCard">
+        <div class="photo-box" id="photoBox"></div>
+        <div class="polaroid-label" id="milestoneTitle">Newborn</div>
+        <div class="polaroid-caption" id="milestoneCaption">Our sweetest hello to the world</div>
+      </div>
+
+      <div class="nav-row">
+        <button class="pill-btn" onclick="prevSlide()">← Back</button>
+        <button class="primary-btn" id="nextSlideBtn" onclick="nextSlide()">Next Month →</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screenFinal">
+      <div class="card">
+        <div class="floral-crown">🎂🦋🌸</div>
+        <div class="subtitle-tag">Month 12 • The Big Day</div>
+        <h1 class="script-title">Yuvee Eyana</h1>
+        <h2 class="serif-heading">1st Birthday Celebration</h2>
+        <p class="body-copy" style="margin-bottom: 8px;">
+          Join us as we celebrate one wonderful year of love, laughter, and sweet memories!
+        </p>
+
+        <div class="details-box">
+          <div class="detail-item">
+            <div class="detail-label">📅 Date</div>
+            <div class="detail-value">Friday, December 18</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">🕕 Time</div>
+            <div class="detail-value">6:00 PM Onwards</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">🏡 Venue</div>
+            <div class="detail-value">My Sweet Home</div>
+          </div>
+        </div>
+
+        <div class="action-stack">
+          <a class="primary-btn" style="text-decoration:none;" href="https://www.google.com/maps/place/6%C2%B046'00.1%22N+80%C2%B002'17.2%22E/@6.7681159,80.0332526,17.25z/data=!4m4!3m3!8m2!3d6.7666944!4d80.0381111?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwOC4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+            📍 Open Location Map
+          </a>
+          <button class="secondary-btn" onclick="replayStory()">↻ Replay Photo Story</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const milestones = [
+      { label: "Newborn", caption: "Our tiniest blessing arrives", photo: "newborn.jpg" },
+      { label: "Month 1", caption: "First sleepy smiles & cuddles", photo: "month1.jpeg" },
+      { label: "Month 2", caption: "Discovering bright eyes & soft coos", photo: "month2.jpeg" },
+      { label: "Month 3", caption: "Holding head high & giggling", photo: "month3.jpeg" },
+      { label: "Month 4", caption: "Curious little hands reaching out", photo: "month4.jpeg" },
+      { label: "Month 5", caption: "Rolling over with pure joy", photo: "month5.jpeg" },
+      { label: "Month 6", caption: "Halfway to one! Sitting pretty", photo: "month6.jpeg" },
+      { label: "Month 7", caption: "First tastes & messy smiles", photo: "month7.jpeg" },
+      { label: "Month 8", caption: "On the move & exploring everything", photo: "month8.jpeg" },
+      { label: "Month 9", caption: "Clapping hands & sweet babbling", photo: "month9.jpeg" },
+      { label: "Month 10", caption: "Standing tall with big dreams", photo: "month10.jpeg" },
+      { label: "Month 11", caption: "Almost one & full of sparkle", photo: "month11.jpeg" }
+    ];
+
+    let currentSlide = 0;
+    let autoPlayTimer = null;
+
+    const sky = document.getElementById("skyLayer");
+    const icons = ["🦋", "🌸", "✨", "🦋", "🌷"];
+    for (let i = 0; i < 14; i++) {
+      const el = document.createElement("div");
+      el.className = "butterfly";
+      el.textContent = icons[i % icons.length];
+      el.style.left = Math.random() * 94 + "%";
+      el.style.animationDuration = (9 + Math.random() * 8) + "s";
+      el.style.animationDelay = (-Math.random() * 10) + "s";
+      sky.appendChild(el);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.getElementById("skipBtn").style.display = id === "screenFinal" ? "none" : "inline-block";
+    }
+
+    function startStory() {
+      playMusic();
+      showScreen("screenIntro");
+    }
+
+    function startTimeline() {
+      currentSlide = 0;
+      renderSlide();
+      showScreen("screenTimeline");
+      startAutoAdvance();
+    }
+
+    function renderSlide() {
+      const item = milestones[currentSlide];
+      const polaroid = document.getElementById("polaroidCard");
+      const photoBox = document.getElementById("photoBox");
+
+      polaroid.classList.toggle("tilt-right", currentSlide % 2 === 1);
+      document.getElementById("milestoneTitle").textContent = item.label;
+      document.getElementById("milestoneCaption").textContent = item.caption;
+      document.getElementById("nextSlideBtn").textContent =
+        currentSlide === milestones.length - 1 ? "See Invitation 🎂" : "Next Month →";
+
+      photoBox.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = item.photo;
+      img.alt = item.label;
+      img.onerror = () => {
+        photoBox.innerHTML = `<div class="photo-fallback">🦋<br>${item.label}<br><small style="font-weight:400;opacity:0.75;">(${item.photo})</small></div>`;
+      };
+      photoBox.appendChild(img);
+
+      const dots = document.getElementById("progressDots");
+      dots.innerHTML = milestones
+        .map((_, idx) => `<span class="dot ${idx === currentSlide ? "active" : ""}"></span>`)
+        .join("");
+    }
+
+    function nextSlide() {
+      clearInterval(autoPlayTimer);
+      if (currentSlide < milestones.length - 1) {
+        currentSlide++;
+        renderSlide();
+        startAutoAdvance();
+      } else {
+        goToFinal();
+      }
+    }
+
+    function prevSlide() {
+      clearInterval(autoPlayTimer);
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderSlide();
+        startAutoAdvance();
+      } else {
+        showScreen("screenIntro");
+      }
+    }
+
+    function startAutoAdvance() {
+      clearInterval(autoPlayTimer);
+      autoPlayTimer = setInterval(() => {
+        if (currentSlide < milestones.length - 1) {
+          currentSlide++;
+          renderSlide();
+        } else {
+          clearInterval(autoPlayTimer);
+          goToFinal();
+        }
+      }, 2800);
+    }
+
+    function goToFinal() {
+      clearInterval(autoPlayTimer);
+      showScreen("screenFinal");
+    }
+
+    function replayStory() {
+      showScreen("screenCover");
+    }
+
+    let audioCtx = null;
+    let musicPlaying = false;
+    let melodyInterval = null;
+
+    function playMusic() {
+      if (musicPlaying) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        musicPlaying = true;
+        document.getElementById("musicBtn").textContent = "🎵 Music: On";
+
+        const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46];
+        let step = 0;
+        melodyInterval = setInterval(() => {
+          if (!musicPlaying) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = notes[step % notes.length];
+          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.7);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.72);
+          step++;
+        }, 650);
+      } catch (e) {}
+    }
+
+    function toggleMusic() {
+      if (musicPlaying) {
+        musicPlaying = false;
+        clearInterval(melodyInterval);
+        document.getElementById("musicBtn").textContent = "🎵 Music: Off";
+      } else {
+        playMusic();
+      }
+    }
+  </script>
+</body>
+</html>
